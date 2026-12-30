@@ -477,7 +477,7 @@
       <div class="section-head">
         <p class="kicker">Download</p>
         <h2>下载最新版本</h2>
-        <p>本页面直接读取 GitHub Releases 的最新发布信息，版本号、体积与校验文件随每次发版自动同步。</p>
+        <p>本页面优先读取随每次发版自动同步的版本清单，读不到时再回退 GitHub Releases 接口，版本号、体积与校验文件自动更新。</p>
       </div>
 
       <div class="download-card">
@@ -503,7 +503,7 @@
             <a class="btn btn-ghost" href="https://github.com/3309602454/my-tradingview-pro/releases" target="_blank" rel="noopener">全部版本</a>
           </div>
 
-          <p class="dl-note" id="download-note">正在从 GitHub API 获取最新发布信息。若接口限流或请求失败，下载按钮会自动降级指向最新 Release 页面。</p>
+          <p class="dl-note" id="download-note">正在获取最新发布信息。若接口限流或请求失败，下载按钮会自动降级指向最新 Release 页面。</p>
         </div>
 
         <aside class="dl-side">
@@ -626,6 +626,7 @@
   var RELEASES_PAGE = "https://github.com/" + OWNER + "/" + REPO + "/releases";
   var FALLBACK_LATEST = RELEASES_PAGE + "/latest";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/latest";
+  var MANIFEST = "release.json";
 
   function $(id) { return document.getElementById(id); }
 
@@ -649,7 +650,7 @@
   }
 
   function useFallback(note) {
-    $("release-state").textContent = "GitHub API 暂不可用";
+    $("release-state").textContent = "发布信息暂不可用";
     $("release-version").innerHTML = '<span class="pre">最新版本</span>—';
     $("download-primary").href = FALLBACK_LATEST;
     $("hero-download").href = FALLBACK_LATEST;
@@ -697,11 +698,7 @@
     $("download-note").textContent = "直接从 GitHub Releases 下载：" + zip.name + "。如遇网络缓慢，可前往 Releases 页面手动下载。";
   }
 
-  function load() {
-    if (!window.fetch) {
-      useFallback("当前浏览器不支持自动获取发布信息。");
-      return;
-    }
+  function loadFromApi() {
     fetch(API, { headers: { "Accept": "application/vnd.github+json" } })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -712,6 +709,25 @@
       })
       .catch(function () {
         useFallback("GitHub API 请求失败（可能是网络问题或匿名限流）。");
+      });
+  }
+
+  function load() {
+    if (!window.fetch) {
+      useFallback("当前浏览器不支持自动获取发布信息。");
+      return;
+    }
+    fetch(MANIFEST, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (release) {
+        if (!release || !release.tag_name) throw new Error("invalid manifest");
+        render(release);
+      })
+      .catch(function () {
+        loadFromApi();
       });
   }
 
