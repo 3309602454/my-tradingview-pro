@@ -1,20 +1,20 @@
 {
-  "tag_name": "v2.5.1",
-  "name": "My TradingView Pro v2.5.1",
-  "published_at": "2026-12-30T19:14:16Z",
-  "html_url": "https://github.com/3309602454/my-tradingview-pro/releases/tag/v2.5.1",
-  "sha256": "eefa9d568cae556569992014cbac5d5b3e6611de9afa8e054949a76c7b138b80",
-  "release_notes": "My TradingView Pro v2.5.1 Windows x64 便携版发布。详见 GitHub Release 页面。",
+  "tag_name": "v2.5.2",
+  "name": "My TradingView Pro v2.5.2",
+  "published_at": "2026-12-30T19:25:28Z",
+  "html_url": "https://github.com/3309602454/my-tradingview-pro/releases/tag/v2.5.2",
+  "sha256": "18bac46dd938e1c15bd56659b2c6e469d28d10c88bc41a3d992158f63e6a5765",
+  "release_notes": "My TradingView Pro v2.5.2 Windows x64 便携版发布。详见 GitHub Release 页面。",
   "assets": [
     {
-      "name": "MyTradingViewPro-v2.5.1-win64.zip",
-      "size": 38065778,
-      "browser_download_url": "https://github.com/3309602454/my-tradingview-pro/releases/download/v2.5.1/MyTradingViewPro-v2.5.1-win64.zip"
+      "name": "MyTradingViewPro-v2.5.2-win64.zip",
+      "size": 38062965,
+      "browser_download_url": "https://github.com/3309602454/my-tradingview-pro/releases/download/v2.5.2/MyTradingViewPro-v2.5.2-win64.zip"
     },
     {
-      "name": "MyTradingViewPro-v2.5.1-win64.zip.sha256",
+      "name": "MyTradingViewPro-v2.5.2-win64.zip.sha256",
       "size": 100,
-      "browser_download_url": "https://github.com/3309602454/my-tradingview-pro/releases/download/v2.5.1/MyTradingViewPro-v2.5.1-win64.zip.sha256"
+      "browser_download_url": "https://github.com/3309602454/my-tradingview-pro/releases/download/v2.5.2/MyTradingViewPro-v2.5.2-win64.zip.sha256"
     }
   ]
 }
